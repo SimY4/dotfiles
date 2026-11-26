@@ -29,3 +29,7 @@ for dotfile in "${dotfiles[@]}"; do
   echo "Linking $dotfile..."
   ln -sf $dotfilesdir/$dotfile $HOME/$dotfile
 done
+
+# Initializing .claude"
+find .claude -type d -exec mkdir -p $HOME/{} \;
+find .claude -type f -exec echo "Linking {}..." \; -exec ln -sf $dotfilesdir/{} $HOME/{} \;
