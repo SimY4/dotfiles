@@ -337,13 +337,9 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  vim.pack.add { gh 'catppuccin/nvim' }
+  vim.pack.add { { src = (gh 'catppuccin/nvim'), name = 'catppuccin' }  }
   ---@diagnostic disable-next-line: missing-fields
-  require('catppuccin/nvim').setup {
-    styles = {
-      comments = { italic = false }, -- Disable italics in comments
-    },
-  }
+  require('catppuccin')
 
   -- Load the colorscheme here.
   -- Like many other themes, this one has different styles, and you could load
