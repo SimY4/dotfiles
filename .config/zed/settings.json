@@ -17,6 +17,11 @@
     "enabled": true,
   },
   "agent": {
+    "play_sound_when_agent_done": "when_hidden",
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+    },
+    "commit_message_instructions": "Use the Conventional Commits format: <type>(<scope>): <description>.",
     "default_profile": "write",
     "default_model": {
       "effort": "high",
