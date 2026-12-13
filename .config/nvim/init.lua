@@ -533,6 +533,19 @@ do
 
   -- Shortcut for searching your Neovim configuration files
   vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = '[S]earch [N]eovim files' })
+
+  vim.api.nvim_create_autocmd('VimEnter', {
+    callback = function()
+      -- Check if an argument was passed and if it is a directory
+      local arg = vim.fn.argv(0)
+      if arg ~= "" and vim.fn.isdirectory(arg) == 1 then
+        -- Change current working directory to the opened folder
+        vim.cmd.cd(arg)
+        -- Open Telescope find_files
+        require('telescope.builtin').find_files()
+      end
+    end,
+  })
 end
 
 -- ============================================================
