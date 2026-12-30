@@ -134,10 +134,22 @@ vim.pack.add {
   'https://github.com/andymass/vim-matchup',
   'https://github.com/p00f/alabaster.nvim',
   'https://github.com/stevearc/oil.nvim',
+  'https://github.com/lewis6991/gitsigns.nvim',
+  'https://github.com/tpope/vim-fugitive',
 }
 vim.cmd.packadd('cfilter')
 require('oil').setup()
 vim.keymap.set('n', '-', '<cmd>Oil<CR>')
+local gitsigns = require('gitsigns')
+gitsigns.setup()
+vim.keymap.set('n', ']h', function() gitsigns.nav_hunk('next') end)
+vim.keymap.set('n', '[h', function() gitsigns.nav_hunk('prev') end)
+vim.keymap.set('n', '<leader>hs', gitsigns.stage_hunk)
+vim.keymap.set('n', '<leader>hr', gitsigns.reset_hunk)
+vim.keymap.set('x', '<leader>hs', function() gitsigns.stage_hunk({ vim.fn.line('.'), vim.fn.line('v') }) end)
+vim.keymap.set('x', '<leader>hr', function() gitsigns.reset_hunk({ vim.fn.line('.'), vim.fn.line('v') }) end)
+vim.keymap.set('n', '<leader>hp', gitsigns.preview_hunk)
+vim.keymap.set('n', '<leader>hb', function() gitsigns.blame_line({ full = true }) end)
 vim.cmd.colorscheme('alabaster')
 
 require('lsp')
