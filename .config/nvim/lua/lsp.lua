@@ -54,6 +54,7 @@ vim.keymap.set({ 'n', 'x' }, '<leader>rv', refactor('refactor.extract.variable')
 vim.keymap.set({ 'n', 'x' }, '<leader>rf', refactor('refactor.extract.field'))
 vim.keymap.set('n', '<leader>zc', 'zM')
 vim.keymap.set('n', '<leader>zo', 'zR')
+vim.keymap.set('n', '<leader>q', vim.diagnostic.setqflist)
 
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('lsp', { clear = true }),
