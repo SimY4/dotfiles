@@ -11,7 +11,17 @@ vim.lsp.config('lua_ls', {
 
 vim.lsp.enable { 'lua_ls', 'metals', 'jdtls', 'clojure_lsp' }
 
-vim.diagnostic.config { virtual_text = true }
+vim.diagnostic.config {
+  virtual_text = true,
+  signs = {
+    text = {
+      [vim.diagnostic.severity.ERROR] = '󰅚',
+      [vim.diagnostic.severity.WARN] = '󰀪',
+      [vim.diagnostic.severity.INFO] = '󰋽',
+      [vim.diagnostic.severity.HINT] = '󰌶',
+    },
+  },
+}
 
 vim.o.completeopt = 'menu,menuone,noselect,popup'
 
