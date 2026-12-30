@@ -126,5 +126,6 @@ vim.g.matchup_matchparen_deferred = 1
 vim.g.matchup_matchparen_hi_surround_always = 1
 
 vim.pack.add { 'https://github.com/kylechui/nvim-surround', 'https://github.com/andymass/vim-matchup' }
+vim.cmd.packadd('cfilter')
 
 require('lsp')
