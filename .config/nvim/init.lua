@@ -42,29 +42,6 @@ vim.api.nvim_create_autocmd('VimEnter', {
   end,
 })
 
-vim.api.nvim_create_autocmd({ 'CursorMoved', 'CursorMovedI', 'TextChanged', 'BufWinEnter' }, {
-  group = group,
-  callback = function()
-    if vim.w.enclosing then pcall(vim.fn.matchdelete, vim.w.enclosing) end
-    vim.w.enclosing = nil
-    local line, col = vim.fn.getline('.'), vim.fn.col('.')
-    local near = line:sub(col, col) .. (vim.fn.mode() == 'i' and line:sub(col - 1, col - 1) or '')
-    local best
-    for _, mp in ipairs(vim.opt.matchpairs:get()) do
-      local o, c = mp:sub(1, 1), mp:sub(3, 3)
-      if near:find(o, 1, true) or near:find(c, 1, true) then return end
-      o, c = vim.fn.escape(o, '[]'), vim.fn.escape(c, '[]')
-      local open = vim.fn.searchpairpos(o, '', c, 'bnW', '', vim.fn.line('w0'), 20)
-      if open[1] > 0 and (not best or open[1] > best[1][1] or open[1] == best[1][1] and open[2] > best[1][2]) then
-        best = { open, o, c }
-      end
-    end
-    if not best then return end
-    local close = vim.fn.searchpairpos(best[2], '', best[3], 'nW', '', vim.fn.line('w$'), 20)
-    if close[1] > 0 then vim.w.enclosing = vim.fn.matchaddpos('MatchParen', { best[1], close }) end
-  end,
-})
-
 vim.api.nvim_create_autocmd('CmdlineChanged', {
   group = group,
   pattern = ':',
@@ -145,6 +122,9 @@ vim.api.nvim_create_autocmd('CmdlineLeavePre', {
   end,
 })
 
-vim.pack.add { 'https://github.com/kylechui/nvim-surround' }
+vim.g.matchup_matchparen_deferred = 1
+vim.g.matchup_matchparen_hi_surround_always = 1
+
+vim.pack.add { 'https://github.com/kylechui/nvim-surround', 'https://github.com/andymass/vim-matchup' }
 
 require('lsp')
