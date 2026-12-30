@@ -133,8 +133,11 @@ vim.pack.add {
   'https://github.com/kylechui/nvim-surround',
   'https://github.com/andymass/vim-matchup',
   'https://github.com/p00f/alabaster.nvim',
+  'https://github.com/stevearc/oil.nvim',
 }
 vim.cmd.packadd('cfilter')
+require('oil').setup()
+vim.keymap.set('n', '-', '<cmd>Oil<CR>')
 vim.cmd.colorscheme('alabaster')
 
 require('lsp')
