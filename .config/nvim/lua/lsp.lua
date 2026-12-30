@@ -15,6 +15,36 @@ vim.diagnostic.config { virtual_text = true }
 
 vim.o.completeopt = 'menu,menuone,noselect,popup'
 
+vim.o.foldmethod = 'expr'
+vim.o.foldexpr = 'v:lua.vim.lsp.foldexpr()'
+vim.o.foldlevelstart = 99
+
+local function refactor(...)
+  local kinds = { ... }
+  return function()
+    vim.lsp.buf.code_action {
+      context = { only = { 'refactor' } },
+      filter = function(action) return #kinds == 0 or vim.tbl_contains(kinds, action.kind) end,
+      apply = true,
+    }
+  end
+end
+
+vim.keymap.set('n', '<leader>ad', vim.lsp.buf.hover)
+vim.keymap.set({ 'n', 'x' }, '<leader>am', vim.lsp.buf.code_action)
+vim.keymap.set('n', '<leader>as', vim.lsp.buf.document_symbol)
+vim.keymap.set('n', '<leader>gd', vim.lsp.buf.definition)
+vim.keymap.set('n', '<leader>gy', vim.lsp.buf.type_definition)
+vim.keymap.set('n', '<leader>gi', vim.lsp.buf.implementation)
+vim.keymap.set('n', '<leader>gu', vim.lsp.buf.references)
+vim.keymap.set('n', '<leader>rn', vim.lsp.buf.rename)
+vim.keymap.set({ 'n', 'x' }, '<leader>rr', refactor())
+vim.keymap.set({ 'n', 'x' }, '<leader>rm', refactor('refactor.extract.function', 'refactor.extract'))
+vim.keymap.set({ 'n', 'x' }, '<leader>rv', refactor('refactor.extract.variable'))
+vim.keymap.set({ 'n', 'x' }, '<leader>rf', refactor('refactor.extract.field'))
+vim.keymap.set('n', '<leader>zc', 'zM')
+vim.keymap.set('n', '<leader>zo', 'zR')
+
 vim.api.nvim_create_autocmd('LspAttach', {
   group = vim.api.nvim_create_augroup('lsp', { clear = true }),
   callback = function(ev)

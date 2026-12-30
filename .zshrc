@@ -8,6 +8,8 @@ plugins=(brew docker docker-compose git mvn sublime sublime-merge)
 source $ZSH/oh-my-zsh.sh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
+export PATH="$PATH:$HOME/Library/Application Support/Coursier/bin"
+
 alias jdk11="export JAVA_HOME=`/usr/libexec/java_home -v 11`"
 alias jdk17="export JAVA_HOME=`/usr/libexec/java_home -v 17`"
 alias jdk21="export JAVA_HOME=`/usr/libexec/java_home -v 21`"

@@ -1,7 +1,12 @@
 [
   { 
-        "keys": ["alt+`"], "command": "toggle_terminus_panel"
-    },
+    "keys": ["alt+`"], "command": "toggle_terminus_panel"
+  },
+  {
+    "keys": ["ctrl+w"], "command": "delete_word",
+    "args": {"forward": false}
+  },
+
     // {
     //     "keys": ["f12"],
     //     "command": "lsp_symbol_definition"
